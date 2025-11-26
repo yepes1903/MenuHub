@@ -1,0 +1,66 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Documentation
+*.md
+README*
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+writable/logs/*
+!writable/logs/.gitkeep
+
+# Cache
+writable/cache/*
+!writable/cache/.gitkeep
+
+# Session
+writable/session/*
+!writable/session/.gitkeep
+
+# Debugbar
+writable/debugbar/*
+
+# Tests
+tests/
+phpunit.xml.dist
+.phpunit.result.cache
+
+# Node (si se usa)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Composer (se instala en el contenedor)
+vendor/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Build artifacts
+builds/
+
+# Temporary files
+*.tmp
+*.temp
+

@@ -193,6 +193,23 @@ class Database extends Config
     {
         parent::__construct();
 
+        // Configurar base de datos desde variables de entorno (para Docker)
+        if (getenv('MYSQL_HOST')) {
+            $this->default['hostname'] = getenv('MYSQL_HOST');
+        }
+        if (getenv('MYSQL_USER')) {
+            $this->default['username'] = getenv('MYSQL_USER');
+        }
+        if (getenv('MYSQL_PASSWORD')) {
+            $this->default['password'] = getenv('MYSQL_PASSWORD');
+        }
+        if (getenv('MYSQL_DATABASE')) {
+            $this->default['database'] = getenv('MYSQL_DATABASE');
+        }
+        if (getenv('CI_ENVIRONMENT') === 'production') {
+            $this->default['DBDebug'] = false;
+        }
+
         // Ensure that we always set the database group to 'tests' if
         // we are currently running an automated test suite, so that
         // we don't overwrite live data on accident.

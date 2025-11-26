@@ -150,7 +150,7 @@
         .btn {
             width: 100%;
             padding: 15px;
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            background: var(--accent-color);
             color: var(--white);
             border: none;
             border-radius: 12px;
@@ -163,7 +163,7 @@
 
         .btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+            box-shadow: 0 10px 25px var(--accent-color);
         }
 
         .btn:disabled {

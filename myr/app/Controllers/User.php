@@ -582,12 +582,14 @@ class User extends Controller
         $user = $userModel->checkEmail($email);
 
         if ($user) {
-            // Generar token único
-            $token = bin2hex(random_bytes(32));
+            // Crear token de recuperación usando el modelo correcto
+            $tokenModel = new PasswordResetTokenModel();
+            $token = $tokenModel->createResetToken($email, 'user');
             
-            // Guardar token en la tabla separada
-            $passwordResetModel = new PasswordResetModel();
-            $passwordResetModel->saveResetToken($user['id'], $token);
+            if (!$token) {
+                session()->setFlashdata('error', 'Error al generar token de recuperación.');
+                return redirect()->to('/user/forgotPassword');
+            }
             
             // Enviar email
             $this->sendResetEmail($email, $token);
@@ -602,21 +604,9 @@ class User extends Controller
 
     private function sendResetEmail($email, $token)
     {
-        $emailService = Services::email();
-        
-        $resetLink = base_url("user/resetPassword/{$token}");
-        
-        $emailService->setFrom('no-reply@tudominio.com', 'Sistema de Recuperación');
-        $emailService->setTo($email);
-        $emailService->setSubject('Recuperación de Contraseña');
-        
-        $message = view('Emails/reset_password', [
-            'reset_link' => $resetLink
-        ]);
-        
-        $emailService->setMessage($message);
-        
-        return $emailService->send();
+        // Usar el nuevo servicio de email que incluye el email en el enlace
+        $emailService = new \App\Services\EmailService();
+        return $emailService->sendPasswordResetEmail($email, $token, 'user');
     }
 
 
@@ -818,30 +808,30 @@ class User extends Controller
         $this->response->setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
         try {
-            $token = $this->request->getPost('token');
-            $userType = $this->request->getPost('user_type') ?? 'user';
+        $token = $this->request->getPost('token');
+        $userType = $this->request->getPost('user_type') ?? 'user';
 
-            if (!$token) {
+        if (!$token) {
                 return $this->response->setJSON(['success' => false, 'error' => 'Token de Google requerido']);
-            }
+        }
 
-            $googleAuthService = new GoogleAuthService();
-            $googleData = $googleAuthService->getGoogleUserData($token);
+        $googleAuthService = new GoogleAuthService();
+        $googleData = $googleAuthService->getGoogleUserData($token);
 
-            if (!$googleData) {
+        if (!$googleData) {
                 log_message('error', 'Token de Google inválido o no se pudo decodificar');
                 return $this->response->setJSON(['success' => false, 'error' => 'Token de Google inválido']);
-            }
+        }
 
             // Verificar si es un usuario nuevo antes de autenticar
             $userModel = new UserModel();
             $existingByGoogle = $userModel->getUserByGoogleId($googleData['id']);
             $existingByEmail = $userModel->checkEmail($googleData['email']);
             $isNewUser = !$existingByGoogle && !$existingByEmail;
-            
-            $user = $googleAuthService->authenticateWithGoogle($googleData, $userType);
 
-            if (!$user) {
+        $user = $googleAuthService->authenticateWithGoogle($googleData, $userType);
+
+        if (!$user) {
                 log_message('error', 'Error al autenticar usuario con Google. Datos: ' . json_encode($googleData));
                 return $this->response->setJSON(['success' => false, 'error' => 'Error al autenticar con Google']);
             }
@@ -850,10 +840,10 @@ class User extends Controller
             $needsProfileCompletion = false;
             if ($userType === 'user') {
                 $needsProfileCompletion = empty($user['adress']) || empty($user['phone']);
-            }
+        }
 
-            // Configurar sesión según el tipo de usuario
-            if ($userType === 'user') {
+        // Configurar sesión según el tipo de usuario
+        if ($userType === 'user') {
             session()->set([
                 'id' => $user['id'],
                 'username' => $user['username'],
@@ -894,17 +884,17 @@ class User extends Controller
             $redirectUrl = '/tienda/dashboard';
         }
 
-                return $this->response->setJSON([
-                    'success' => true,
-                    'message' => 'Autenticación exitosa',
+        return $this->response->setJSON([
+            'success' => true,
+            'message' => 'Autenticación exitosa',
                     'redirect' => $redirectUrl,
                     'showProfileWarning' => $needsProfileCompletion || $isNewUser
-                ]);
+        ]);
             } catch (\Exception $e) {
                 log_message('error', 'Excepción en googleAuth: ' . $e->getMessage());
                 return $this->response->setJSON(['success' => false, 'error' => 'Error del servidor: ' . $e->getMessage()]);
             }
-        }
+    }
 
     /**
      * Autenticación con Google usando access_token (GIS Token Client)
@@ -919,12 +909,12 @@ class User extends Controller
         $this->response->setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
         try {
-            $accessToken = $this->request->getPost('access_token');
-            $userType = $this->request->getPost('user_type') ?? 'user';
+        $accessToken = $this->request->getPost('access_token');
+        $userType = $this->request->getPost('user_type') ?? 'user';
 
-            if (!$accessToken) {
+        if (!$accessToken) {
                 return $this->response->setJSON(['success' => false, 'error' => 'Access token requerido']);
-            }
+        }
 
             $client = \Config\Services::curlrequest();
             $response = $client->get('https://www.googleapis.com/oauth2/v3/userinfo', [
@@ -958,7 +948,7 @@ class User extends Controller
             $existingByGoogle = $userModel->getUserByGoogleId($googleData['id']);
             $existingByEmail = $userModel->checkEmail($googleData['email']);
             $isNewUser = !$existingByGoogle && !$existingByEmail;
-            
+
             $googleAuthService = new GoogleAuthService();
             $user = $googleAuthService->authenticateWithGoogle($googleData, $userType);
 

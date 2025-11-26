@@ -356,7 +356,7 @@
         address: <?= json_encode(session('delivery_address') ?? '') ?>,
         note: <?= json_encode(session('delivery_note') ?? '') ?>
     };
-    
+
     // Dirección del usuario guardada en el sistema
     const userAddress = <?= json_encode($userAddress ?? '') ?>;
 
@@ -447,7 +447,7 @@
             deliveryAddressInput.value = userAddress;
             deliveryState.address = userAddress;
         } else {
-            deliveryAddressInput.value = deliveryState.method === 'pickup' ? '' : (deliveryState.address || '');
+        deliveryAddressInput.value = deliveryState.method === 'pickup' ? '' : (deliveryState.address || '');
         }
         
         deliveryAddressInput.addEventListener('input', () => {

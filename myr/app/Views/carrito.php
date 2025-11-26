@@ -23,7 +23,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-    
+
     <!-- Dark Mode CSS -->
     <link rel="stylesheet" href="<?= base_url('css/dark-mode.css') ?>">
 
@@ -704,7 +704,7 @@
             cartDeliveryAddress.value = userAddress;
             cartDeliveryState.address = userAddress;
         } else {
-            cartDeliveryAddress.value = cartDeliveryState.address || '';
+        cartDeliveryAddress.value = cartDeliveryState.address || '';
         }
         
         cartDeliveryAddress.addEventListener('input', function () {

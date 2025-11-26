@@ -30,9 +30,9 @@ class EmailService
         $this->mailer->CharSet = 'UTF-8';
     }
 
-    public function sendPasswordReset(string $email, string $token): bool
+    public function sendPasswordReset(string $email, string $token, string $userType = 'user'): bool
     {
-        $resetLink = base_url("reset-password?token={$token}");
+        $resetLink = base_url("reset-password?token=" . urlencode($token) . "&email=" . urlencode($email) . "&type=" . urlencode($userType));
 
         try {
             $this->mailer->clearAddresses();
@@ -49,9 +49,9 @@ class EmailService
     }
 
     // Compatibilidad con controladores existentes
-    public function sendPasswordResetEmail(string $email, string $token): bool
+    public function sendPasswordResetEmail(string $email, string $token, string $userType = 'user'): bool
     {
-        return $this->sendPasswordReset($email, $token);
+        return $this->sendPasswordReset($email, $token, $userType);
     }
 
     /**

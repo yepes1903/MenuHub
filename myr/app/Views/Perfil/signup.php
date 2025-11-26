@@ -702,7 +702,7 @@
                 // Usar solo Token Client para evitar problemas con Cross-Origin-Opener-Policy
                 if (!window.__gisTokenClient) {
                     window.__gisTokenClient = google.accounts.oauth2.initTokenClient({
-                        client_id: '119987451417-32kkct7vammmojc3uakajasnm084bffj.apps.googleusercontent.com',
+                client_id: '119987451417-32kkct7vammmojc3uakajasnm084bffj.apps.googleusercontent.com',
                         scope: 'openid email profile',
                         prompt: '',
                         callback: (tokenResponse) => {
@@ -893,27 +893,27 @@
                             window.location.href = data.redirect;
                         });
                     } else {
-                        Swal.fire({
-                            icon: 'success',
-                            title: '¡Registro Exitoso!',
-                            text: data.message,
-                            background: '#FFFFFF',
-                            color: '#1e3a8a',
-                            iconColor: '#2563eb',
-                            confirmButtonColor: '#2563eb',
-                            customClass: {
-                                popup: 'rounded-xl shadow-lg border border-blue-200',
-                                confirmButton: 'swal2-confirm'
-                            },
-                            showClass: {
-                                popup: 'animate__animated animate__fadeInDown'
-                            },
-                            hideClass: {
-                                popup: 'animate__animated animate__fadeOutUp'
-                            }
-                        }).then(() => {
-                            window.location.href = data.redirect;
-                        });
+                    Swal.fire({
+                        icon: 'success',
+                        title: '¡Registro Exitoso!',
+                        text: data.message,
+                        background: '#FFFFFF',
+                        color: '#1e3a8a',
+                        iconColor: '#2563eb',
+                        confirmButtonColor: '#2563eb',
+                        customClass: {
+                            popup: 'rounded-xl shadow-lg border border-blue-200',
+                            confirmButton: 'swal2-confirm'
+                        },
+                        showClass: {
+                            popup: 'animate__animated animate__fadeInDown'
+                        },
+                        hideClass: {
+                            popup: 'animate__animated animate__fadeOutUp'
+                        }
+                    }).then(() => {
+                        window.location.href = data.redirect;
+                    });
                     }
                 } else {
                     Swal.fire({

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: localhost:3306
--- Tiempo de generación: 27-10-2025 a las 14:46:08
+-- Tiempo de generación: 25-11-2025 a las 16:20:14
 -- Versión del servidor: 8.4.3
 -- Versión de PHP: 8.3.16
 
@@ -79,9 +79,7 @@ CREATE TABLE `carrito` (
 INSERT INTO `carrito` (`id`, `usuario_id`, `producto_id`, `cantidad`, `fecha_agregado`) VALUES
 (39, 34, 4, 6, '2025-09-29 13:19:54'),
 (40, 34, 5, 1, '2025-09-29 13:29:10'),
-(41, 35, 4, 1, '2025-09-29 16:05:50'),
-(42, 35, 3, 1, '2025-09-29 16:05:53'),
-(50, 39, 8, 2, '2025-10-16 12:33:20');
+(60, 43, 8, 2, '2025-11-25 11:55:20');
 
 -- --------------------------------------------------------
 
@@ -136,7 +134,12 @@ INSERT INTO `migrations` (`id`, `version`, `class`, `group`, `namespace`, `time`
 (7, '2025-01-27-000003', 'App\\Database\\Migrations\\AddStockToProductos', 'default', 'App', 1760617504, 7),
 (8, '2025-01-27-000004', 'App\\Database\\Migrations\\AddGoogleAuthFields', 'default', 'App', 1760626122, 8),
 (9, '2025-01-27-000005', 'App\\Database\\Migrations\\CreatePasswordResetTokens', 'default', 'App', 1760626122, 8),
-(10, '2025-01-27-000006', 'App\\Database\\Migrations\\CreateFavoritesTable', 'default', 'App', 1760975064, 9);
+(10, '2025-01-27-000006', 'App\\Database\\Migrations\\CreateFavoritesTable', 'default', 'App', 1760975064, 9),
+(11, '2025-01-27-000001', 'App\\Database\\Migrations\\CreateNotificationsTable', 'default', 'App', 1764080204, 10),
+(12, '2025-01-27-000002', 'App\\Database\\Migrations\\CreateAdminNotificationsTable', 'default', 'App', 1764080254, 11),
+(13, '2025-11-06-000001', 'App\\Database\\Migrations\\CreatePayments', 'default', 'App', 1764080280, 12),
+(14, '2025-11-20-000002', 'App\\Database\\Migrations\\AddDeliveryMethodToOrders', 'default', 'App', 1764080280, 12),
+(15, '2025-11-21-000003', 'App\\Database\\Migrations\\EnsureOrderDeliveryFields', 'default', 'App', 1764080280, 12);
 
 -- --------------------------------------------------------
 
@@ -272,7 +275,37 @@ INSERT INTO `notifications` (`id`, `user_id`, `title`, `message`, `type`, `is_re
 (113, 39, 'Carrito actualizado', 'Has actualizado la cantidad de \'Hamburguesa Ultra ques\' en tu carrito.', 'info', 1, 'http://localhost:8080/carrito', 'Ver carrito', '2025-10-16 12:33:21', '2025-10-22 12:30:58'),
 (114, 41, '¡Bienvenido a MenuHub!', 'Has creado tu cuenta exitosamente. ¡Explora nuestros productos y encuentra tu comida favorita!', 'success', 0, 'http://localhost:8080/productos', 'Ver productos', '2025-10-17 11:56:52', NULL),
 (115, 41, 'Completa tu perfil', 'Asegúrate de completar toda la información de tu perfil para una mejor experiencia.', 'info', 0, 'http://localhost:8080/user/editProfile', 'Completar perfil', '2025-10-17 11:56:52', NULL),
-(116, 41, 'Descubre nuestras tiendas', 'Explora las diferentes tiendas disponibles y encuentra la comida que más te guste.', 'info', 0, 'http://localhost:8080/productos', 'Explorar tiendas', '2025-10-17 11:56:52', NULL);
+(116, 41, 'Descubre nuestras tiendas', 'Explora las diferentes tiendas disponibles y encuentra la comida que más te guste.', 'info', 0, 'http://localhost:8080/productos', 'Explorar tiendas', '2025-10-17 11:56:52', NULL),
+(117, 39, 'Carrito actualizado', 'Has actualizado la cantidad de \'Hamburguesa Ultra ques\' en tu carrito.', 'info', 0, 'http://localhost:8080/carrito', 'Ver carrito', '2025-11-04 16:19:43', NULL),
+(118, 39, 'Carrito actualizado', 'Has actualizado la cantidad de \'Hamburguesa Ultra ques\' en tu carrito.', 'info', 0, 'http://localhost:8080/carrito', 'Ver carrito', '2025-11-04 16:19:43', NULL),
+(119, 39, 'Teléfono actualizado', 'Has actualizado tu número de teléfono.', 'info', 0, 'http://localhost:8080/user/editProfile', 'Ver perfil', '2025-11-04 16:22:53', NULL),
+(120, 42, '¡Bienvenido a MenuHub!', 'Has creado tu cuenta exitosamente. ¡Explora nuestros productos y encuentra tu comida favorita!', 'success', 0, 'http://localhost:8080/productos', 'Ver productos', '2025-11-14 12:00:43', NULL),
+(121, 42, 'Completa tu perfil', 'Asegúrate de completar toda la información de tu perfil para una mejor experiencia.', 'info', 0, 'http://localhost:8080/user/editProfile', 'Completar perfil', '2025-11-14 12:00:43', NULL),
+(122, 42, 'Descubre nuestras tiendas', 'Explora las diferentes tiendas disponibles y encuentra la comida que más te guste.', 'info', 0, 'http://localhost:8080/productos', 'Explorar tiendas', '2025-11-14 12:00:43', NULL),
+(123, 42, 'Producto agregado al carrito', 'Has agregado \'Hamburguesa Ultra ques\' a tu carrito.', 'info', 0, 'http://localhost:8080/carrito', 'Ver carrito', '2025-11-14 12:01:36', NULL),
+(124, 42, 'Producto agregado al carrito', 'Has agregado \'Hamburguesa Ultra ques\' a tu carrito.', 'info', 0, 'http://localhost:8080/carrito', 'Ver carrito', '2025-11-14 13:50:51', NULL),
+(125, 42, 'Producto agregado al carrito', 'Has agregado \'Bandera de mierda\' a tu carrito.', 'info', 0, 'http://localhost:8080/carrito', 'Ver carrito', '2025-11-20 12:43:47', NULL),
+(126, 42, 'Compra completada', 'Tu pedido #7 ha sido confirmado por $120,000.00', 'success', 0, 'http://localhost:8080/payments/invoice/7', 'Ver factura', '2025-11-20 12:44:40', NULL),
+(127, 39, 'Compra completada', 'Tu pedido #4 ha sido confirmado por $400,000.00', 'success', 0, 'http://localhost:8080/payments/invoice/4', 'Ver factura', '2025-11-20 15:14:41', NULL),
+(128, 39, 'Producto agregado al carrito', 'Has agregado \'Bandera de mierda\' a tu carrito.', 'info', 0, 'http://localhost:8080/carrito', 'Ver carrito', '2025-11-20 15:41:50', NULL),
+(129, 39, 'Carrito actualizado', 'Has actualizado la cantidad de \'Bandera de mierda\' en tu carrito.', 'info', 0, 'http://localhost:8080/carrito', 'Ver carrito', '2025-11-20 15:42:18', NULL),
+(130, 39, 'Producto eliminado del carrito', 'Has eliminado \'Bandera de mierda\' de tu carrito.', 'info', 0, 'http://localhost:8080/carrito', 'Ver carrito', '2025-11-20 16:22:54', NULL),
+(131, 39, 'Producto agregado al carrito', 'Has agregado \'Bandera de mierda\' a tu carrito.', 'info', 0, 'http://localhost:8080/carrito', 'Ver carrito', '2025-11-20 16:23:04', NULL),
+(132, 39, 'Producto eliminado del carrito', 'Has eliminado \'Bandera de mierda\' de tu carrito.', 'info', 0, 'http://localhost:8080/carrito', 'Ver carrito', '2025-11-20 16:26:00', NULL),
+(133, 39, 'Producto agregado al carrito', 'Has agregado \'Hamburguesa Ultra ques\' a tu carrito.', 'info', 0, 'http://localhost:8080/carrito', 'Ver carrito', '2025-11-20 16:26:06', NULL),
+(134, 39, 'Carrito actualizado', 'Has actualizado la cantidad de \'Hamburguesa Ultra ques\' en tu carrito.', 'info', 0, 'http://localhost:8080/carrito', 'Ver carrito', '2025-11-21 12:18:59', NULL),
+(135, 39, 'Carrito actualizado', 'Has actualizado la cantidad de \'Hamburguesa Ultra ques\' en tu carrito.', 'info', 0, 'http://localhost:8080/carrito', 'Ver carrito', '2025-11-21 12:43:26', NULL),
+(136, 43, '¡Bienvenido a MenuHub!', 'Has creado tu cuenta exitosamente. ¡Explora nuestros productos y encuentra tu comida favorita!', 'success', 0, 'http://localhost:8080/productos', 'Ver productos', '2025-11-25 11:52:03', NULL),
+(137, 43, 'Completa tu perfil', 'Asegúrate de completar toda la información de tu perfil para una mejor experiencia.', 'info', 0, 'http://localhost:8080/user/editProfile', 'Completar perfil', '2025-11-25 11:52:03', NULL),
+(138, 43, 'Descubre nuestras tiendas', 'Explora las diferentes tiendas disponibles y encuentra la comida que más te guste.', 'info', 0, 'http://localhost:8080/productos', 'Explorar tiendas', '2025-11-25 11:52:03', NULL),
+(139, 43, 'Producto agregado al carrito', 'Has agregado \'Hamburguesa Ultra ques\' a tu carrito.', 'info', 0, 'http://localhost:8080/carrito', 'Ver carrito', '2025-11-25 11:53:45', NULL),
+(140, 43, 'Carrito actualizado', 'Has actualizado la cantidad de \'Hamburguesa Ultra ques\' en tu carrito.', 'info', 0, 'http://localhost:8080/carrito', 'Ver carrito', '2025-11-25 11:54:28', NULL),
+(141, 43, 'Producto eliminado del carrito', 'Has eliminado \'Hamburguesa Ultra ques\' de tu carrito.', 'info', 0, 'http://localhost:8080/carrito', 'Ver carrito', '2025-11-25 11:55:07', NULL),
+(142, 43, 'Producto agregado al carrito', 'Has agregado \'Hamburguesa Ultra ques\' a tu carrito.', 'info', 0, 'http://localhost:8080/carrito', 'Ver carrito', '2025-11-25 11:55:20', NULL),
+(143, 43, 'Teléfono actualizado', 'Has actualizado tu número de teléfono.', 'info', 0, 'http://localhost:8080/user/editProfile', 'Ver perfil', '2025-11-25 11:55:47', NULL),
+(144, 39, 'Carrito actualizado', 'Has actualizado la cantidad de \'Hamburguesa Ultra ques\' en tu carrito.', 'info', 0, 'http://localhost:8080/carrito', 'Ver carrito', '2025-11-25 14:07:02', NULL),
+(145, 39, 'Carrito actualizado', 'Has actualizado la cantidad de \'Hamburguesa Ultra ques\' en tu carrito.', 'info', 0, 'http://localhost:8080/carrito', 'Ver carrito', '2025-11-25 14:21:40', NULL),
+(146, 39, 'Compra completada', 'Tu pedido #8 ha sido confirmado por $400,000.00', 'success', 0, 'http://localhost:8080/payments/invoice/8', 'Ver factura', '2025-11-25 15:03:40', NULL);
 
 -- --------------------------------------------------------
 
@@ -285,7 +318,7 @@ CREATE TABLE `orders` (
   `user_id` int NOT NULL,
   `total` decimal(10,2) NOT NULL DEFAULT '0.00',
   `status` enum('pending','processing','completed','cancelled') NOT NULL DEFAULT 'pending',
-  `delivery_method` varchar(20) NOT NULL DEFAULT 'delivery',
+  `delivery_method` varchar(20) DEFAULT 'delivery',
   `delivery_address` text NOT NULL,
   `delivery_note` text,
   `phone` varchar(20) NOT NULL,
@@ -302,7 +335,11 @@ INSERT INTO `orders` (`id`, `user_id`, `total`, `status`, `delivery_method`, `de
 (1, 34, 28000.00, 'processing', 'delivery', 'Dirección pendiente', NULL, '3006518829', 'Pedido creado automáticamente desde el carrito', '2025-10-01 02:40:40', '2025-10-01 02:40:40'),
 (2, 37, 4000.00, 'completed', 'delivery', 'Dirección pendiente', NULL, '3006518829', 'Pedido creado automáticamente desde el carrito', '2025-10-03 00:38:38', '2025-10-06 04:26:58'),
 (3, 39, 12341421.00, 'completed', 'delivery', 'Dirección pendiente', NULL, '3006518891', 'Pedido creado automáticamente desde el carrito', '2025-10-04 18:06:47', '2025-10-06 04:11:08'),
-(4, 39, 208000.00, 'processing', 'delivery', 'Dirección pendiente', NULL, '3006518891', 'Pedido creado automáticamente desde el carrito', '2025-10-06 17:56:06', '2025-10-16 12:33:21');
+(4, 39, 400000.00, 'completed', 'delivery', 'Dirección pendiente', NULL, '3006518891', 'Pedido creado automáticamente desde el carrito', '2025-10-06 17:56:06', '2025-11-20 15:14:39'),
+(5, 42, 100000.00, 'completed', 'delivery', 'Dirección pendiente', NULL, '3226348881', 'Pedido creado automáticamente desde el carrito', '2025-11-14 12:01:36', '2025-11-14 12:13:56'),
+(6, 42, 100000.00, 'completed', 'delivery', 'Dirección pendiente', NULL, '3226348881', 'Pedido creado automáticamente desde el carrito', '2025-11-14 13:50:51', '2025-11-14 14:24:14'),
+(7, 42, 120000.00, 'completed', 'delivery', 'Dirección pendiente', NULL, '3226348881', 'Pedido creado automáticamente desde el carrito', '2025-11-20 12:43:48', '2025-11-20 12:44:34'),
+(8, 39, 400000.00, 'completed', 'pickup', 'Recoger en tienda', 'ire vestido de negro', '3006518890', 'Pedido creado automáticamente desde el carrito', '2025-11-25 14:21:32', '2025-11-25 15:03:38');
 
 -- --------------------------------------------------------
 
@@ -327,7 +364,11 @@ INSERT INTO `order_items` (`id`, `order_id`, `product_id`, `quantity`, `price`, 
 (1, 1, 4, 6, 4000.00, 24000.00),
 (2, 1, 5, 1, 4000.00, 4000.00),
 (4, 3, 3, 1, 12341421.00, 12341421.00),
-(57, 4, 8, 2, 100000.00, 200000.00);
+(63, 4, 8, 4, 100000.00, 400000.00),
+(64, 5, 8, 1, 100000.00, 100000.00),
+(65, 6, 8, 1, 100000.00, 100000.00),
+(66, 7, 9, 1, 120000.00, 120000.00),
+(68, 8, 8, 4, 100000.00, 400000.00);
 
 -- --------------------------------------------------------
 
@@ -350,7 +391,38 @@ CREATE TABLE `password_reset_tokens` (
 --
 
 INSERT INTO `password_reset_tokens` (`id`, `email`, `token`, `user_type`, `expires_at`, `used`, `created_at`) VALUES
-(1, 'mateoyepesrojas@gmail.com', '125bacd2909c8c7547502426792b1c83333295490faa3fa7eb933e4a5208f1fb', 'user', '2025-10-16 17:01:03', 0, '2025-10-16 16:01:03');
+(1, 'mateoyepesrojas@gmail.com', '125bacd2909c8c7547502426792b1c83333295490faa3fa7eb933e4a5208f1fb', 'user', '2025-10-16 17:01:03', 0, '2025-10-16 16:01:03'),
+(2, 'brandonadri03@gmail.com', 'ad5424402f10f44d553852c96ca800643abc1d06b36a90c2ea46f84cbdb0b1c0', 'user', '2025-11-25 13:43:50', 0, '2025-11-25 12:43:50');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `payments`
+--
+
+CREATE TABLE `payments` (
+  `id` int UNSIGNED NOT NULL,
+  `order_id` int UNSIGNED NOT NULL,
+  `user_id` int UNSIGNED NOT NULL,
+  `amount` decimal(10,2) NOT NULL,
+  `status` enum('approved','declined','pending') NOT NULL DEFAULT 'approved',
+  `card_brand` varchar(32) DEFAULT NULL,
+  `card_last4` varchar(4) DEFAULT NULL,
+  `authorization_code` varchar(32) DEFAULT NULL,
+  `created_at` datetime DEFAULT NULL,
+  `updated_at` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Volcado de datos para la tabla `payments`
+--
+
+INSERT INTO `payments` (`id`, `order_id`, `user_id`, `amount`, `status`, `card_brand`, `card_last4`, `authorization_code`, `created_at`, `updated_at`) VALUES
+(1, 5, 42, 100000.00, 'approved', 'Visa', '7943', 'F541617A', '2025-11-14 12:13:56', '2025-11-14 12:13:56'),
+(2, 6, 42, 100000.00, 'approved', 'Amex', '9336', 'DB9014A7', '2025-11-14 14:24:14', '2025-11-14 14:24:14'),
+(3, 7, 42, 120000.00, 'approved', 'Visa', '1614', 'AB019B40', '2025-11-20 12:44:34', '2025-11-20 12:44:34'),
+(4, 4, 39, 400000.00, 'approved', 'Visa', '9861', '5009A465', '2025-11-20 15:14:39', '2025-11-20 15:14:39'),
+(5, 8, 39, 400000.00, 'approved', 'Mastercard', '2179', '6ECE8A62', '2025-11-25 15:03:38', '2025-11-25 15:03:38');
 
 -- --------------------------------------------------------
 
@@ -382,8 +454,8 @@ INSERT INTO `productos` (`id`, `tienda_id`, `nombre`, `descripcion`, `precio`, `
 (4, NULL, 'Leche Deslactosada', 'Leche deliciosa con poderes', 4000.00, '1751918873_35825ae0b206dabbb764.png', 'Bebidas', 'Proveedor 2', 0.00, 3, 5, 'bajo_stock'),
 (5, NULL, 'Leche Condensada', 'Deliciosa mezcla de sabores', 4000.00, '1751919065_b6dd847c1e7ba04eeea2.png', 'Snacks', 'Proveedor 3', 0.00, 0, 5, 'agotado'),
 (6, NULL, 'Arroz', 'Mezcla de trigo', 2000.00, '1751919205_1152f45b7b31d2c5e1a8.jpg', 'Postres', 'Proveedor 2', 0.00, 25, 10, 'disponible'),
-(8, 1, 'Hamburguesa Ultra ques', 'quesudaadsa', 100000.00, '1759792229_52b752adc0e1c23d9d4d.png', 'Salud y Bienestar', 'Proveedor 2', 0.00, 2, 5, 'bajo_stock'),
-(9, 2, 'Bandera de mierda', 'shityassflag', 120000.00, '1760616427_fbdeebd68b80fb042f1b.jpg', 'Productos de Aseo', 'Alpina', 0.00, 12, 8, 'disponible');
+(8, 1, 'Hamburguesa Ultra ques', 'quesudaadsa', 100000.00, '1759792229_52b752adc0e1c23d9d4d.png', 'Salud y Bienestar', 'Alquería', 0.00, 7, 50, 'bajo_stock'),
+(9, 2, 'Bandera de mierda', 'shityassflag', 120000.00, '1760616427_fbdeebd68b80fb042f1b.jpg', 'Productos de Aseo', 'Alpina', 0.00, 11, 8, 'disponible');
 
 -- --------------------------------------------------------
 
@@ -418,7 +490,8 @@ INSERT INTO `reviews` (`id`, `product_id`, `tienda_id`, `review_type`, `user_id`
 (7, 6, NULL, 'product', 31, NULL, 1, 'GAS', 'el peor arroz que he probado en mi vida, en mal estado, caducado y con gusanos incluidos. UNA VERGÜENZA', '1758639951_f2a58cc4398bc7ecd31d.jpeg', '2025-09-23 15:05:51', '2025-09-23 15:05:51', 'approved', NULL, NULL),
 (9, NULL, 1, 'tienda', 31, NULL, 5, 'Excelente restaurante', 'La comida está deliciosa, el servicio es muy bueno y el ambiente es agradable. Definitivamente volveré.', NULL, '2025-10-15 16:31:52', '2025-10-15 16:31:52', 'approved', '{\"sabor\":5,\"presentacion\":4,\"temperatura\":5,\"atencion\":5,\"velocidad\":4,\"amabilidad\":5,\"limpieza\":5,\"decoracion\":4,\"comodidad\":5,\"precios\":4,\"cantidad\":5,\"valor\":5}', '[\"comida_deliciosa\",\"personal_amable\",\"limpieza\",\"ambiente_agradable\"]'),
 (10, 8, NULL, 'product', 39, NULL, 5, 'hhjhjh', 'jhjhjh', NULL, '2025-10-17 11:46:30', '2025-10-17 11:46:30', 'approved', NULL, NULL),
-(11, NULL, 3, 'tienda', 39, NULL, 5, 'Que mierda la verdad ', 'nunca compren', NULL, '2025-10-22 12:05:10', '2025-10-22 12:05:10', 'approved', '{\"sabor\":\"4\",\"presentacion\":\"1\",\"temperatura\":\"1\",\"atencion\":\"1\",\"tiempo_entrega\":\"1\",\"limpieza\":\"5\"}', NULL);
+(11, NULL, 3, 'tienda', 39, NULL, 5, 'Que mierda la verdad ', 'nunca compren', NULL, '2025-10-22 12:05:10', '2025-10-22 12:05:10', 'approved', '{\"sabor\":\"4\",\"presentacion\":\"1\",\"temperatura\":\"1\",\"atencion\":\"1\",\"tiempo_entrega\":\"1\",\"limpieza\":\"5\"}', NULL),
+(12, NULL, 2, 'tienda', 43, NULL, 2, 'excelente local', 'la vagina elastica que me pedi con vibracion ultrasonica me salio de maravilla  llevo unos maratones dificiles de romper', NULL, '2025-11-25 12:19:16', '2025-11-25 12:19:16', 'approved', '{\"sabor\":\"2\",\"presentacion\":\"2\",\"temperatura\":\"1\",\"atencion\":\"5\",\"tiempo_entrega\":\"2\",\"limpieza\":\"4\"}', NULL);
 
 -- --------------------------------------------------------
 
@@ -495,13 +568,14 @@ INSERT INTO `users` (`id`, `username`, `email`, `password`, `role`, `adress`, `p
 (32, 'Monocuca', 'monocuca22@gmail.com', '$2y$10$jySTRd82TdjfODvSBkbpG.Wptqfhz54d4Jga/.X1wYq41C5737xd6', 'user', 'carrera 23 #54-84', '3047492819', NULL, NULL, NULL, 0),
 (33, 'HectorD', 'hectormaya@sena.edu.co', '$2y$10$SYul4v5.d9AviGWUkccKQO2PMxfcLmsk6gx5ORsthfQkduQJCkE76', 'user', 'carrera 34 #32-33', '3049576839', NULL, NULL, NULL, 0),
 (34, 'Belisario Rojas', 'Belisariobeta18@gmail.com', '$2y$10$0AStiJkQKIe5KOj4XIL27eKFE3ZmctkfpMtMRQ1G4GyuOV2RkL0fm', 'admin', 'Calle 10  # 09-28', '3006518829', NULL, NULL, NULL, 0),
-(35, 'Sebas', 'sebas.gf1006@gmail.com', '$2y$10$GwyKF/u4zkH8Vv2suaIWJe7ANEWKGPrhESHNn/IInHPVM8qiD4lgu', 'user', 'cr 65c #72-140', '3226348881', NULL, NULL, NULL, 0),
 (36, 'Oscarino Usma', 'oscarino1227@gmail.com', '$2y$10$p6yEc4iOf6s1D68EZGCkUu5w0ETwyXOldowJGYxVE5uB5b3Ug/X0W', 'user', 'Calle 44 #31-351', '3006518828', NULL, NULL, NULL, 0),
 (37, 'Esteban Betancur', 'matingo12@gmail.com', '$2y$10$aeWcW/8Kgi6MeKSm0eiOu.fRqGdIQFqrklctPIwzWki4whKkcukaW', 'user', 'Calle 10  # 09-28', '3006518825', NULL, NULL, NULL, 0),
 (38, 'UsuarioPrueba1759454684', 'prueba1759454684@test.com', '$2y$10$3h61DHEf3vaOa24v.4iAA.VqFOoWZ77KTDiuFMhmak2DBBIJpbTL6', 'user', 'Dirección de prueba 123', '1234567890', NULL, NULL, NULL, 0),
-(39, 'Mateo Ye Rojas', 'oscarin1243o@gmail.com', '$2y$10$v35g9YTyGTCqvKjUy/moze6CVmuvEDHAzoY6jjnkw8csvgifPWPwu', 'user', 'Calle 44 #31-90', '3006518891', NULL, NULL, NULL, 0),
+(39, 'Mateo Ye Rojas', 'oscarin1243o@gmail.com', '$2y$10$v35g9YTyGTCqvKjUy/moze6CVmuvEDHAzoY6jjnkw8csvgifPWPwu', 'user', 'Calle 44 #31-90', '3006518890', NULL, NULL, NULL, 0),
 (40, 'Juan Felipe Jimenez Echeverri', 'juanfelipej06411@gmail.com', '$2y$10$Fs6CIMwF/9ZujYIYzoZdrOurzXwLlEqXGVRS8cnkg.G2k0ZKDqKyq', 'user', '', '', '103448202979271090866', 'juanfelipej06411@gmail.com', 'https://lh3.googleusercontent.com/a/ACg8ocIviEG1Vh_4ZVjvrtdToPzqFgsoyAGMbFUEQRMba3bQzNpPmN8=s96-c', 1),
-(41, 'Deivi Cano', 'mateo.yepes@iefedericoozanam.edu.co', '$2y$10$Vx9mRsBYwsqJPD/M5yYZSuSaKK4A2gdiS5NaiVlmpXfU5PT.g5w5S', 'user', 'Calle 44 # 31-30', '3006518812', NULL, NULL, NULL, 0);
+(41, 'Deivi Cano', 'mateo.yepes@iefedericoozanam.edu.co', '$2y$10$Vx9mRsBYwsqJPD/M5yYZSuSaKK4A2gdiS5NaiVlmpXfU5PT.g5w5S', 'user', 'Calle 44 # 31-30', '3006518812', NULL, NULL, NULL, 0),
+(42, 'Sebas', 'sebas.gf1006@gmail.com', '$2y$10$fj8kgFpsDRoS/j/GB.b1.uvyVP.A4eieHNuFjD6uTORjnpKbdXf3K', 'user', 'cl 65c #72-140', '3226348881', NULL, NULL, NULL, 0),
+(43, 'brandgeta707', 'brandonadri03@gmail.com', '$2y$10$tDDBGmsEzG6gClFSKKzHyeuxitZrs/gIxQizoMYtE4PTjmmA2IUt.', 'user', 'crr 28 cll57b', '3042841454', NULL, NULL, NULL, 0);
 
 --
 -- Índices para tablas volcadas
@@ -573,6 +647,14 @@ ALTER TABLE `password_reset_tokens`
   ADD KEY `token` (`token`);
 
 --
+-- Indices de la tabla `payments`
+--
+ALTER TABLE `payments`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `order_id` (`order_id`),
+  ADD KEY `user_id` (`user_id`);
+
+--
 -- Indices de la tabla `productos`
 --
 ALTER TABLE `productos`
@@ -614,7 +696,7 @@ ALTER TABLE `admin_notifications`
 -- AUTO_INCREMENT de la tabla `carrito`
 --
 ALTER TABLE `carrito`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=61;
 
 --
 -- AUTO_INCREMENT de la tabla `favorites`
@@ -626,31 +708,37 @@ ALTER TABLE `favorites`
 -- AUTO_INCREMENT de la tabla `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT de la tabla `notifications`
 --
 ALTER TABLE `notifications`
-  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=117;
+  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=147;
 
 --
 -- AUTO_INCREMENT de la tabla `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT de la tabla `order_items`
 --
 ALTER TABLE `order_items`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=58;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=69;
 
 --
 -- AUTO_INCREMENT de la tabla `password_reset_tokens`
 --
 ALTER TABLE `password_reset_tokens`
-  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT de la tabla `payments`
+--
+ALTER TABLE `payments`
+  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT de la tabla `productos`
@@ -662,7 +750,7 @@ ALTER TABLE `productos`
 -- AUTO_INCREMENT de la tabla `reviews`
 --
 ALTER TABLE `reviews`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT de la tabla `tiendas`
@@ -674,7 +762,7 @@ ALTER TABLE `tiendas`
 -- AUTO_INCREMENT de la tabla `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=42;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=44;
 
 --
 -- Restricciones para tablas volcadas

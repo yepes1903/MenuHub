@@ -802,9 +802,9 @@
                                                 popup: 'animate__animated animate__fadeOutUp'
                                             }
                                         }).then(() => {
-                                            window.location.href = data.redirect;
+                                    window.location.href = data.redirect;
                                         });
-                                    } else {
+                                } else {
                                         window.location.href = data.redirect;
                                     }
                                 } else {
@@ -909,27 +909,27 @@
                             window.location.href = data.redirect;
                         });
                     } else {
-                        Swal.fire({
-                            icon: 'success',
-                            title: '¡Bienvenido!',
-                            text: data.message,
-                            background: '#FFFFFF',
-                            color: '#1e3a8a',
-                            iconColor: '#2563eb',
-                            confirmButtonColor: '#2563eb',
-                            customClass: {
-                                popup: 'rounded-xl shadow-lg border border-blue-200',
-                                confirmButton: 'swal2-confirm'
-                            },
-                            showClass: {
-                                popup: 'animate__animated animate__fadeInDown'
-                            },
-                            hideClass: {
-                                popup: 'animate__animated animate__fadeOutUp'
-                            }
-                        }).then(() => {
-                            window.location.href = data.redirect;
-                        });
+                    Swal.fire({
+                        icon: 'success',
+                        title: '¡Bienvenido!',
+                        text: data.message,
+                        background: '#FFFFFF',
+                        color: '#1e3a8a',
+                        iconColor: '#2563eb',
+                        confirmButtonColor: '#2563eb',
+                        customClass: {
+                            popup: 'rounded-xl shadow-lg border border-blue-200',
+                            confirmButton: 'swal2-confirm'
+                        },
+                        showClass: {
+                            popup: 'animate__animated animate__fadeInDown'
+                        },
+                        hideClass: {
+                            popup: 'animate__animated animate__fadeOutUp'
+                        }
+                    }).then(() => {
+                        window.location.href = data.redirect;
+                    });
                     }
                 } else {
                     Swal.fire({
