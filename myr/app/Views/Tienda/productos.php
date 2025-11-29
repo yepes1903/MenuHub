@@ -699,38 +699,54 @@
                 setFieldError(form, '[name="proveedor"]', `${prefix}-proveedor`, !proveedorEl.value ? 'Selecciona un proveedor.' : '');
             });
 
-            // Validación de stock disponible
-            if (stockEl) stockEl.addEventListener('input', () => {
-                const stock = parseInt(stockEl.value, 10);
-                let msg = '';
-                if (isNaN(stock) || stock < 0) {
-                    msg = 'Debe ser un número entero mayor o igual a 0.';
-                } else if (stockMinEl) {
-                    const stockMin = parseInt(stockMinEl.value, 10);
-                    if (!isNaN(stockMin) && stock > stockMin) {
-                        msg = 'No puede ser mayor que el stock máximo.';
+            // Función para validar ambos campos de stock
+            function validateStockFields() {
+                const stock = stockEl ? parseInt(stockEl.value, 10) : NaN;
+                const stockMin = stockMinEl ? parseInt(stockMinEl.value, 10) : NaN;
+                
+                let stockMsg = '';
+                let stockMinMsg = '';
+                
+                // Validar stock disponible
+                if (stockEl && stockEl.value !== '') {
+                    if (isNaN(stock) || stock < 0) {
+                        stockMsg = 'Debe ser un número entero mayor o igual a 0.';
+                    } else if (!isNaN(stockMin) && stock > stockMin) {
+                        stockMsg = 'No puede ser mayor que el stock máximo.';
                     }
                 }
-                setFieldError(form, '[name="stock"]', `${prefix}-stock`, msg);
-            });
+                
+                // Validar stock máximo
+                if (stockMinEl && stockMinEl.value !== '') {
+                    if (isNaN(stockMin) || stockMin < 0) {
+                        stockMinMsg = 'Debe ser un número entero mayor o igual a 0.';
+                    } else if (!isNaN(stock) && stock > stockMin) {
+                        stockMinMsg = 'El stock disponible no puede ser mayor que el stock máximo.';
+                    }
+                }
+                
+                // Aplicar mensajes de error
+                if (stockEl) {
+                    setFieldError(form, '[name="stock"]', `${prefix}-stock`, stockMsg);
+                }
+                if (stockMinEl) {
+                    setFieldError(form, '[name="stock_minimo"]', `${prefix}-stock-minimo`, stockMinMsg);
+                }
+            }
+
+            // Validación de stock disponible
+            if (stockEl) {
+                stockEl.addEventListener('input', () => {
+                    validateStockFields();
+                });
+            }
 
             // Validación de stock mínimo (stock máximo)
-            if (stockMinEl) stockMinEl.addEventListener('input', () => {
-                const stockMin = parseInt(stockMinEl.value, 10);
-                const stock = stockEl ? parseInt(stockEl.value, 10) : 0;
-                let msg = '';
-                if (isNaN(stockMin) || stockMin < 0) {
-                    msg = 'Debe ser un número entero mayor o igual a 0.';
-                } else if (!isNaN(stock) && stock > stockMin) {
-                    msg = 'El stock disponible no puede ser mayor que el stock máximo.';
-                }
-                setFieldError(form, '[name="stock_minimo"]', `${prefix}-stock-minimo`, msg);
-                
-                // También validar el stock disponible cuando cambia el máximo
-                if (stockEl && !isNaN(stock) && stock > stockMin) {
-                    setFieldError(form, '[name="stock"]', `${prefix}-stock`, 'No puede ser mayor que el stock máximo.');
-                }
-            });
+            if (stockMinEl) {
+                stockMinEl.addEventListener('input', () => {
+                    validateStockFields();
+                });
+            }
             
             if (imagenEl) imagenEl.addEventListener('change', () => {
                 const file = imagenEl.files && imagenEl.files[0];
