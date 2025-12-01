@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  stats-service:
+    build: .
+    container_name: stats-microservice
+    ports:
+      - "8082:8082"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://db:3306/login?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=12345
+    depends_on:
+      - db
+    networks:
+      - menuhub-network
+
+  db:
+    image: mysql:8.0
+    container_name: mysql_db_stats
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: 12345
+      MYSQL_DATABASE: login
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_stats_data:/var/lib/mysql
+      - ./login.sql:/docker-entrypoint-initdb.d/login.sql
+    networks:
+      - menuhub-network
+
+networks:
+  menuhub-network:
+    driver: bridge
+
+volumes:
+  mysql_stats_data:
+
+
+
+
