@@ -7,7 +7,7 @@ CI_ENVIRONMENT = production
 #--------------------------------------------------------------------
 # APP
 #--------------------------------------------------------------------
-app.baseURL = 'https://menuhub.onrender.com/'
+app.baseURL = 'https://menuhub-2.onrender.com/'
 app.forceGlobalSecureRequests = true
 app.defaultLocale = 'en'
 app.negotiateLocale = false
